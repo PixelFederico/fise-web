@@ -1,0 +1,54 @@
+services:
+   fise:
+      image: "ghcr.io/PixelFederico/fise:latest"
+      hostname: "fise"
+      volumes:
+         - "./data/files:/var/lib/fise/api"
+         - "./data:/etc/fise"
+      networks:
+         - fise-network
+      labels:
+         - "traefik.enable=true"
+   fise-web:
+      image: "ghcr.io/PixelFederico/fise-web:latest"
+      hostname: "fise-web"
+      volumes:
+         - "./data/private:/app/private"
+      environment:
+         SITE_URL: ${SITE_URL}
+         BACKEND_URL: ${BACKEND_URL}
+         DB_USER: ${DB_USER}
+         DB_PASSWORD: ${DB_PASSWORD}
+         DB_HOST: ${DB_HOST}
+         DB_PORT: ${DB_PORT}
+         DB_NAME: ${DB_NAME}
+      shm_size: "256m"
+      networks:
+         - fise-network
+      labels:
+         - "traefik.enable=true"
+      depends_on:
+         fise-db:
+            condition: service_healthy
+   fise-db:
+      hostname: "fise-db"
+      image: postgres
+      volumes:
+         - "./data/db:/var/lib/postgresql"
+      healthcheck:
+         test: ["CMD-SHELL", "pg_isready -U postgres"]
+         interval: 10s
+         retries: 5
+         start_period: 30s
+         timeout: 10s
+      restart: always
+      environment:
+         POSTGRES_PASSWORD: ${DB_PASSWORD}
+         POSTGRES_USER: ${DB_USER}
+         POSTGRES_DB: ${DB_NAME}
+      networks:
+         - fise-network
+      shm_size: "256m"
+
+networks:
+   fise-network:

@@ -1,0 +1,12 @@
+---
+import FileUpload from "../components/FileUpload.vue";
+import Navigation from "../components/Navigation.vue";
+import Layout from "../layouts/Layout.astro";
+
+export const prerender = false;
+---
+
+<Layout>
+   <Navigation client:load />
+   <FileUpload client:load />
+</Layout>
