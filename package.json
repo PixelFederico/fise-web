@@ -13,7 +13,7 @@
       "generateKey": "tsx scripts/generateKey.ts"
    },
    "dependencies": {
-      "@astrojs/node": "^9.5.1",
+      "@astrojs/node": "^10.0.5",
       "@astrojs/react": "^4.4.1",
       "@astrojs/vue": "^5.1.2",
       "@prisma/adapter-pg": "^7.2.0",
