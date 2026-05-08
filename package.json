@@ -22,7 +22,7 @@
       "@types/react": "^19.2.2",
       "@types/react-dom": "^19.2.2",
       "astro": "^5.16.8",
-      "axios": "^1.13.2",
+      "axios": "^1.15.2",
       "better-auth": "^1.4.5",
       "dotenv": "^17.2.3",
       "react": "^19.2.0",
